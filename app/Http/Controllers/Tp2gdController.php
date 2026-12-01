@@ -7,6 +7,7 @@ use App\Models\Tp2gdDocument;
 use App\Models\Tp2gdGuide;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class Tp2gdController extends Controller
@@ -35,14 +36,23 @@ class Tp2gdController extends Controller
         ]);
     }
 
-    public function download(Tp2gdDocument $document): StreamedResponse
+    public function download(Tp2gdDocument $document): StreamedResponse|BinaryFileResponse
     {
-        if (! $document->is_active || ! Storage::disk('public')->exists($document->file_path)) {
+        if (! $document->is_active) {
             abort(404);
         }
 
         $filename = str($document->judul)->slug().'.pdf';
 
-        return Storage::disk('public')->download($document->file_path, $filename);
+        if (Storage::disk('public')->exists($document->file_path)) {
+            return Storage::disk('public')->download($document->file_path, $filename);
+        }
+
+        $mediaPath = public_path('media/'.ltrim($document->file_path, '/'));
+        if (file_exists($mediaPath)) {
+            return response()->download($mediaPath, $filename);
+        }
+
+        abort(404);
     }
 }

@@ -28,6 +28,16 @@ class HeroGallery extends Model
             return $this->gambar_path;
         }
 
-        return asset('storage/'.ltrim($this->gambar_path, '/'));
+        $relativePath = ltrim($this->gambar_path, '/');
+
+        if (file_exists(public_path('storage/'.$relativePath))) {
+            return asset('storage/'.$relativePath);
+        }
+
+        if (file_exists(public_path('media/'.$relativePath))) {
+            return asset('media/'.$relativePath);
+        }
+
+        return asset('images/placeholder-hero.svg');
     }
 }

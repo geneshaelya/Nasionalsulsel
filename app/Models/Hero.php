@@ -94,7 +94,17 @@ class Hero extends Model
             return $this->foto_utama;
         }
 
-        return asset('storage/'.ltrim($this->foto_utama, '/'));
+        $relativePath = ltrim($this->foto_utama, '/');
+
+        if (file_exists(public_path('storage/'.$relativePath))) {
+            return asset('storage/'.$relativePath);
+        }
+
+        if (file_exists(public_path('media/'.$relativePath))) {
+            return asset('media/'.$relativePath);
+        }
+
+        return asset('images/placeholder-hero.svg');
     }
 
     public function getKategoriLabelAttribute(): string
