@@ -39,6 +39,14 @@ foreach ($serverlessEnv as $key => $value) {
     $_SERVER[$key] = $value;
 }
 
+$caPath = getenv('MYSQL_ATTR_SSL_CA');
+$bundledCa = __DIR__ . '/isrgrootx1.pem';
+if ((! $caPath || ! file_exists($caPath)) && file_exists($bundledCa)) {
+    putenv("MYSQL_ATTR_SSL_CA={$bundledCa}");
+    $_ENV['MYSQL_ATTR_SSL_CA'] = $bundledCa;
+    $_SERVER['MYSQL_ATTR_SSL_CA'] = $bundledCa;
+}
+
 define('LARAVEL_START', microtime(true));
 
 require __DIR__ . '/../vendor/autoload.php';
