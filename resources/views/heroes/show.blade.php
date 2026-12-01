@@ -5,6 +5,7 @@
 
 @section('content')
 <section class="stage">
+    <div class="archival-grid" aria-hidden="true"></div>
     <a class="close-stage" href="{{ route('heroes.index') }}" aria-label="Kembali ke Direktori">×</a>
     <span class="vc l sans">{{ $hero->nama }}</span>
 

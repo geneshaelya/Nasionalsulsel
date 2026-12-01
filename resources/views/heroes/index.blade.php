@@ -92,7 +92,7 @@
     @else
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
             @foreach ($heroes as $hero)
-                <article class="border border-[#d6d3c5] bg-[#fbfaf5] flex flex-col justify-between rv hover:border-[#33291a] transition">
+                <article class="dir-card border border-[#d6d3c5] bg-[#fbfaf5] flex flex-col justify-between hover:border-[#33291a] active:scale-[0.99] transition">
                     <div>
                         <a href="{{ route('heroes.show', $hero->slug) }}" class="block overflow-hidden bg-[#e7e3d4]">
                             <img
